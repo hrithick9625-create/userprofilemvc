@@ -1,0 +1,11 @@
+﻿
+@{
+    ViewBag.Title = "Home";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Home</h2>
+
+<div align ="center">@Html.ActionLink("View User Profile","Profile_Load","ProfileDB")</div>
+<br />
+<div align="center">@Html.ActionLink("Change Password", "Pswd_Load", "Pswd_change")</div>

@@ -1,0 +1,62 @@
+﻿@model userprofilemvc.Models.UproProfile
+@{
+    ViewBag.Title = "Profile_Load";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Update Profile</h2>
+<div>
+    @using (Html.BeginForm("Profile_updating", "ProfileDB", FormMethod.Post))
+    {
+    <div>
+        Name :
+    </div>
+    <div>
+        @Html.TextBoxFor(m => m.name)
+    </div>
+
+    <div>
+        Age :
+    </div>
+    <div>
+        @Html.TextBoxFor(m => m.age)
+    </div>
+
+    <div>
+        Address :
+    </div>
+    <div>
+        @Html.TextAreaFor(m => m.address)
+    </div>
+
+    <div>
+        Email :
+    </div>
+    <div>
+        @Html.TextBoxFor(m => m.email)
+    </div>
+    <div>
+        Photo :
+    </div>
+    <div>
+        <img src="@Url.Content(Model.photo)" alt="no picture" height="300px" width="300px" />
+    </div>
+    <div>
+        Gender :
+    </div>
+    <div>
+        Male
+        @Html.RadioButtonFor(m => m.gender, "Male")
+        Female
+        @Html.RadioButtonFor(m => m.gender, "Femle")
+    </div>
+    <div>
+        <input type="submit" value="Update" />
+        @Html.DisplayFor(m => m.msg)
+    </div>
+    <br />
+    <div>
+        @Html.ActionLink("Back to home", "Home", "Login")
+    </div>
+    }
+</div>
